@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RH — Visual Archive &amp; Image Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+</div>
+
+<header class="topbar">
+  <nav aria-label="Primary navigation">
+    <a class="brand" href="#gallery" aria-label="RH Visual Archive home">
+      <span class="logo" aria-hidden="true"><span>RH</span></span>
+      <span class="brand-text">
+        <strong>RH STUDIO</strong>
+        <!-- <small>Visual Archive</small> -->
+      </span>
+    </a>
+
+    <div class="nav-controls">
+      <span class="count-pill" id="countPill" aria-live="polite">17 Photos</span>
+
+      <div class="view-switch" role="group" aria-label="Gallery layout mode">
+        <button type="button" class="view-btn active" data-view="grid" aria-pressed="true" title="Editorial grid layout">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+          <span>Grid</span>
+        </button>
+        <button type="button" class="view-btn" data-view="diamond" aria-pressed="false" title="Diamond lattice layout">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6.5 6.5L12 16 5.5 9.5 12 3zm0 11.2L15.8 18 12 21.8 8.2 18 12 14.2z"/></svg>
+          <span>Diamond</span>
+        </button>
+      </div>
+
+      <button type="button" class="slideshow-launch" id="launchSlideshow" title="Start fullscreen slideshow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        <span>Slideshow</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="gallery" id="gallery" aria-labelledby="galleryHeading">
+    <header class="gallery-hero">
+      <!-- <p class="eyebrow">Curated Horizons &amp; Light</p> -->
+      <h1 id="galleryHeading">GALLERY</h1>
+      <!-- <p class="sub">Coastal horizons, towering peaks, and twilight reflections. Select any frame to inspect in the interactive viewer.</p> -->
+
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter photos by theme"></div>
+    </header>
+
+    <div class="stage" id="stage" data-view="grid"></div>
+  </section>
+</main>
+
+<div class="sr-only" id="srStatus" aria-live="polite"></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true" tabindex="-1">
+  <div class="lb-progress" id="lbProgress" aria-hidden="true"><span></span></div>
+
+  <div class="lb-bar">
+    <div class="lb-meta">
+      <span class="lb-counter" id="lbCounter">01 / 17</span>
+      <span class="lb-cat" id="lbCat">Coastal</span>
+    </div>
+    <div class="lb-actions">
+      <button type="button" class="lb-icon-btn" id="lbPlay" aria-label="Play slideshow" aria-pressed="false" title="Play / Pause slideshow (Space)">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+      </button>
+      <button type="button" class="lb-icon-btn" id="lbZoom" aria-label="Toggle zoom" aria-pressed="false" title="Zoom image (Z)">
+        <svg class="icon-zoom-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7z"/></svg>
+        <svg class="icon-zoom-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9h5v1H7V9z"/></svg>
+      </button>
+      <button type="button" class="lb-icon-btn close" id="lbClose" aria-label="Close viewer" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29l6.3 6.3 6.3-6.3 1.41 1.42z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous image" title="Previous (Left Arrow)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+  </button>
+
+  <figure class="lb-stage">
+    <div class="lb-frame" id="lbFrame">
+      <img id="lbImg" alt="">
+    </div>
+  </figure>
+
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Next image" title="Next (Right Arrow)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+  </button>
+
+  <div class="thumbs" id="thumbs" role="tablist" aria-label="Image thumbnails"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
